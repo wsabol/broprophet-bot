@@ -27,7 +27,7 @@ id = "17566be1822943b2980d872f08ac2897"
 # X handle the bot posts as (no leading @). Used so we can ignore self-mentions.
 X_HANDLE = "broprophetbot"
 # Model used for generating new sayings and replies.
-OPENAI_MODEL = "gpt-4o-mini"
+OPENAI_MODEL = "gpt-6-luna"
 # Probability (0..1) that the daily post is a freshly generated saying
 # vs. a randomly-pulled quote from the data/ corpus.
 NEW_SAYING_PROBABILITY = "0.5"

@@ -45,7 +45,7 @@ npm install
 
 You need:
 
-- An **OpenAI API key** with access to your chosen model (defaults to `gpt-4o-mini`).
+- An **OpenAI API key** with access to your chosen model (defaults to `gpt-6-luna`).
 - An **X developer app** with:
   - OAuth 1.0a User-context enabled
   - **Read + Write** app permissions (Write is required to post)
@@ -75,7 +75,7 @@ npm run secret:x-token-secret
 ### 5. Configure non-secret vars in `wrangler.toml`
 
 - `X_HANDLE` — your bot's X handle (no `@`). Prevents self-mentions from triggering replies.
-- `OPENAI_MODEL` — defaults to `gpt-4o-mini`. Use `gpt-4o` for higher quality at higher cost.
+- `OPENAI_MODEL` — defaults to `gpt-6-luna`. Use `gpt-6.1-terra` for higher quality at higher cost.
 - `NEW_SAYING_PROBABILITY` — `0.5` posts a freshly generated saying half the time and a corpus quote the other half. Set to `0.0` for corpus-only, `1.0` for model-only.
 - `MAX_TWEET_LENGTH` — `280` by default. Bump if your account is X Premium.
 - `ALWAYS_HASHTAGS` — optional comma-separated tags to always include (e.g. `BroProphet,FunkIsItsOwnReward`).
@@ -131,7 +131,7 @@ To tweak the personality, edit `VOICE_GUIDE` in `prompts.js`. To add more canon,
 
 ## Cost / rate limits
 
-- OpenAI cost is tiny: ~1 daily post + ~5 replies/day at most ≈ pennies/month on `gpt-4o-mini`.
+- OpenAI cost is tiny: ~1 daily post + ~5 replies/day at most ≈ pennies/month on `gpt-6-luna`.
 - X API: the free/basic tier of the v2 API has tight read limits. Mentions polling every 15 min should fit in basic, but if you hit 429s, increase the cron interval (e.g. `*/30 * * `* *).
 - Cloudflare Workers free tier handles this load with room to spare.
 
