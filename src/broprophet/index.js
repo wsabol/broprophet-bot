@@ -12,7 +12,7 @@
 
 import livePerformances from "../../live-performances.json";
 
-import { chat } from "./openai.js";
+import { chat, DEFAULT_MODEL } from "./openai.js";
 import { checkVoice, newSayingMessages, replyMessages } from "./prompts.js";
 import { pickForcedToken, randomQuote } from "./corpus.js";
 import { parseAlwaysHashtags, pickHashtags } from "./hashtags.js";
@@ -535,7 +535,7 @@ export default {
         ok: true,
         bot: "broprophet",
         handle: env.X_HANDLE || null,
-        model: env.OPENAI_MODEL || "gpt-4o-mini",
+        model: env.OPENAI_MODEL || DEFAULT_MODEL,
         last_mention_id: lastMention,
         last_daily_post_date: lastDaily,
       });

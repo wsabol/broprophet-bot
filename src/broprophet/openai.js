@@ -1,6 +1,8 @@
 // Tiny OpenAI Chat Completions client. We don't need streaming, function calls,
 // or anything fancy — just "send messages, get a single string back".
 
+export const DEFAULT_MODEL = "gpt-6-luna";
+
 const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 
 /**
@@ -18,9 +20,8 @@ export async function chat(
   {
     messages,
     // Lower than vanilla 1.0 on purpose: when the model is stuck in a guru
-    // attractor basin, more entropy doesn't escape it — sharper sampling with
-    // a stronger frequency penalty does. The prompt itself is what controls
-    // creativity, not the temperature.
+    // attractor basin, more entropy doesn't escape it — sharper sampling helps. The prompt itself
+    // controls creativity, not the temperature.
     temperature = 0.9,
     maxTokens = 220,
     frequencyPenalty = 0.7,
@@ -28,7 +29,7 @@ export async function chat(
   },
 ) {
   if (!env.OPENAI_API_KEY) throw new Error("Missing OPENAI_API_KEY");
-  const model = env.OPENAI_MODEL || "gpt-4o-mini";
+  const model = env.OPENAI_MODEL || DEFAULT_MODEL;
 
   const res = await fetch(OPENAI_URL, {
     method: "POST",
@@ -39,11 +40,18 @@ export async function chat(
     body: JSON.stringify({
       model,
       messages,
-      temperature,
-      max_tokens: maxTokens,
-      top_p: 0.95,
-      presence_penalty: presencePenalty,
-      frequency_penalty: frequencyPenalty,
+      max_completion_tokens: maxTokens,
+      // Luna and Terra support non-reasoning chat completions. Explicitly
+      // disable reasoning so short creative outputs retain temperature
+      // sampling; avoid legacy penalties for these newer model families.
+      ...(/^(gpt-6-luna|gpt-6\.1-terra)(-|$)/.test(model)
+        ? { reasoning_effort: "none", temperature }
+        : {
+            temperature,
+            top_p: 0.95,
+            presence_penalty: presencePenalty,
+            frequency_penalty: frequencyPenalty,
+          }),
     }),
   });
 
